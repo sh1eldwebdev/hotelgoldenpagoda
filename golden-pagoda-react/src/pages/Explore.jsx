@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { P, districts, places, categories, festivals, distOf } from "../data/data";
 import PageHero from "../components/PageHero";
-import Icon from "../components/Icon";
+import SectionNav from "../components/SectionNav";
+import Icon, { ArrowFlat } from "../components/Icon";
 import Faq from "../components/Faq";
 import { DistrictCards } from "../components/Cards";
 import catIcon from "../components/catIcon";
@@ -94,40 +95,132 @@ function PlaceSearch() {
 }
 
 const SUBNAV = [
-  ["districts", "6 Districts"], ["places", "Places"], ["festivals", "Festivals & Events"],
-  ["getting-here", "Accommodation & Transport"], ["documents", "Documents"], ["tips", "Smart Tips"], ["faq", "FAQ"],
+  ["districts", "6 Districts"],
+  ["places", "Places"],
+  ["seasons", "Seasons"],
+  ["festivals", "Festivals"],
+  ["itineraries", "Itineraries"],
+  ["getting-here", "Transport"],
+  ["flavours", "Food & Culture"],
+  ["documents", "Permits"],
+  ["tips", "Tips"],
+  ["faq", "FAQ"],
 ];
 
-/* Sticky section nav that highlights the section currently in view */
-function SubNav() {
-  const [active, setActive] = useState("districts");
-  const row = useRef(null);
+const SEASONS = [
+  {
+    ic: "leaf",
+    season: "Spring · Mar – May",
+    temp: "12 °C – 22 °C",
+    best: "Yumthang, Barsey, Shingba, Gangtok",
+    desc: "Rhododendrons, primulas and orchids burst into bloom across Barsey, Shingba and the Orchidarium. Pleasant mornings in Gangtok and lively festivals like Saga Dawa."
+  },
+  {
+    ic: "view",
+    season: "Monsoon · Jun – Sep",
+    temp: "15 °C – 23 °C",
+    best: "Temi Tea Garden, Namchi, Gangtok",
+    desc: "Lush emerald slopes, misty afternoons and waterfalls at full flow. Roads can see rain delays along NH-10 — check Live Conditions and keep flexible plans."
+  },
+  {
+    ic: "mountain",
+    season: "Autumn · Oct – Mid-Dec",
+    temp: "8 °C – 18 °C",
+    best: "All 6 districts · Kangchenjunga views",
+    desc: "Peak visibility with crisp blue skies and golden sunrise views over Mt. Kangchenjunga. M.G. Marg glows with Dasain, Tihar lights and the Winter Carnival."
+  },
+  {
+    ic: "snow",
+    season: "Winter · Mid-Dec – Feb",
+    temp: "3 °C – 12 °C",
+    best: "Tsomgo, Nathu La, Zuluk, Lachung",
+    desc: "Fresh snowfall blankets Tsomgo Lake, Zuluk, Yumthang and Zero Point, while Gangtok enjoys bright sunny afternoons and cosy heated rooms at our hotel."
+  }
+];
 
-  useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }),
-      { rootMargin: "-45% 0px -50% 0px" });
-    SUBNAV.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    const a = row.current?.querySelector(".active");
-    if (a) row.current.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
-  }, [active]);
+const ITINERARIES = [
+  {
+    km: "1 Day",
+    ic: "compass",
+    h: "Gangtok City & Monasteries",
+    lead: "Ideal arrival or easy sightseeing day starting right from M.G. Marg.",
+    items: [
+      "Morning sunrise at Tashi View Point (≈ 8 km) & Enchey Monastery (≈ 3 km).",
+      "Midday stroll through the Orchidarium (≈ 1.5 km) & Namgyal Institute of Tibetology (≈ 2.5 km).",
+      "Afternoon Deorali Ropeway (≈ 2 km) & Banjhakri Falls (≈ 7 km).",
+      "Evening cafés, shopping and dinner along M.G. Marg at your doorstep."
+    ]
+  },
+  {
+    km: "2–3 Days",
+    ic: "mountain",
+    h: "High Passes & Rumtek Circuit",
+    lead: "Combine Gangtok's flagship high-altitude border excursion with heritage.",
+    items: [
+      "Day 1: Local Gangtok sights plus Rumtek Monastery (≈ 24 km) across the valley.",
+      "Day 2: Early 7 am departure to Tsomgo Lake (≈ 39 km) & Nathu La Pass (≈ 56 km, Indian nationals with permit).",
+      "Optional add-on: Continue past Kupup Lake (≈ 64 km) or Menmecho Lake (≈ 60 km) in Pakyong district.",
+      "Return each evening to hot showers and rooftop dining at Hotel Golden Pagoda."
+    ]
+  },
+  {
+    km: "4–5 Days",
+    ic: "car",
+    h: "Gangtok + North Sikkim Snow Loop",
+    lead: "Leave extra luggage at our hotel and travel light up the North Sikkim Highway.",
+    items: [
+      "Day 1–2: Gangtok sights & Tsomgo Lake / Nathu La.",
+      "Day 3: Drive via Mangan (≈ 68 km), Singhik (≈ 72 km) & Naga Falls (≈ 82 km) to Lachung (≈ 120 km).",
+      "Day 4: Yumthang Valley (≈ 144 km), Shingba Sanctuary & Zero Point (≈ 167 km); return or stay Lachen.",
+      "Optional 2-night North extension for Gurudongmar Lake (≈ 175 km · 5,430 m)."
+    ]
+  },
+  {
+    km: "6–7 Days",
+    ic: "cal",
+    h: "Grand East, South & West Circuit",
+    lead: "See tea gardens, giant statues, monasteries and Kangchenjunga sunrises.",
+    items: [
+      "Day 1–2: Gangtok, M.G. Marg, Rumtek & Tsomgo Lake / Nathu La.",
+      "Day 3: Drive via Temi Tea Garden (≈ 47 km) to Ravangla Buddha Park (≈ 65 km) & Char Dham (≈ 78 km).",
+      "Day 4–5: Westward to Pemayangtse (≈ 113 km), Rabdentse, Pelling Skywalk (≈ 117 km) & Khecheopalri (≈ 142 km).",
+      "Day 6: Historic Yuksom (≈ 123 km) or quiet Soreng ridges (≈ 100 km) before returning via Melli/NH-10."
+    ]
+  }
+];
 
-  return (
-    <nav className="subnav" aria-label="Guide sections">
-      <div className="container" ref={row}>
-        {SUBNAV.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? "active" : ""}>{label}</a>)}
-      </div>
-    </nav>
-  );
-}
+const FLAVOURS = [
+  {
+    tag: "Sikkimese & Tibetan Kitchen",
+    name: "Momos, Thukpa & Gundruk",
+    desc: "Hand-folded steamed momos with fiery red-chilli dallay sauce, comforting thukpa noodle soup, phagshapa and fermented gundruk greens.",
+    where: "Served fresh at our Rooftop Restaurant & along M.G. Marg"
+  },
+  {
+    tag: "Tea & Mountain Brews",
+    name: "Temi Tea & Traditional Tongba",
+    desc: "Sikkim's single organic estate at Temi produces delicate floral first-flush teas; evenings bring warm millet tongba and local craft brews.",
+    where: "Temi Tea Garden · Gangtok cafés & rooftop bar"
+  },
+  {
+    tag: "Markets & Handicrafts",
+    name: "Lal Bazaar & Thangka Art",
+    desc: "Browse organic cardamom, churpi (hard mountain cheese), hand-woven Lepcha bags, prayer flags and bamboo crafts five minutes below M.G. Marg.",
+    where: "Lal Bazaar (Kanchanjunga Shopping Complex) · 5 min walk"
+  },
+  {
+    tag: "Responsible Mountain Travel",
+    name: "Plastic-Free & Clean Sikkim",
+    desc: "Single-use plastic water bottles are strictly prohibited in North Sikkim, Tsomgo and Lachung — carry a reusable steel or insulated bottle.",
+    where: "Statewide · M.G. Marg is litter-free & smoke-free"
+  }
+];
 
 const GUIDES = [
-  { km: "124 km", ic: "plane", h: "By Air", items: [<><b>Bagdogra (IXB)</b> — main airport, 4–5 hrs by road.</>, <><b>Pakyong (PYG)</b> — 32 km, limited flights.</>, "Helicopter service Bagdogra–Gangtok (weather permitting)."] },
+  { km: "124 km", ic: "plane", h: "By Air", items: [<><b>Bagdogra (IXB)</b> — main airport, 4–5 hrs by road.</>, <><b>Pakyong (PYG)</b> — 30 km, limited flights.</>, "Helicopter service Bagdogra–Gangtok (weather permitting)."] },
   { km: "120 km", ic: "train", h: "By Rail", items: [<><b>New Jalpaiguri (NJP)</b> — nearest major railhead.</>, "Pre-paid & shared taxis available outside the station.", "Allow 4–5 hrs to Gangtok."] },
   { km: "NH-10", ic: "car", h: "By Road", items: ["NH-10 via Sevoke, Teesta Bazaar & Rangpo.", "Shared jeeps from Siliguri SNT & Tenzing Norgay bus stand.", <>Check <Link to="/live-conditions" style={{ color: "var(--maroon)" }}>live road status</Link> in monsoon.</>] },
-  { km: "Local", ic: "bus", h: "In Gangtok", items: ["M.G. Marg is pedestrian-only — explore on foot.", "Local taxis for sightseeing; day tours via registered operators.", "Ropeway from Deorali for city views."] },
+  { km: "Local", ic: "bus", h: "In Gangtok", items: ["M.G. Marg is pedestrian-only — explore on foot.", "Local taxis for sightseeing; day tours via registered operators.", "Ropeway from Deorali (≈ 2 km) for city views."] },
 ];
 
 const DOCS = [
@@ -161,7 +254,7 @@ const STAY_TICKS = [
 export default function Explore() {
   usePageMeta({
     title: "Explore Sikkim — Gangtok & 6 Districts Travel Guide | Hotel Golden Pagoda",
-    description: "A complete guide to Gangtok and Sikkim from M.G. Marg: places to visit across all 6 districts, festivals, permits & documents, travel tips, transport and FAQs.",
+    description: "A complete guide to Gangtok and Sikkim from M.G. Marg: 6 districts, 42 places to visit, best seasons, itineraries, festivals, permits, local food, transport and FAQs.",
     path: "/explore",
   });
   return (
@@ -171,22 +264,95 @@ export default function Explore() {
         alt="Prayer flags against snow-capped peaks in Sikkim"
         crumbs={[{ label: "Explore Sikkim" }]}
         eyebrow="The Golden Pagoda Guide"
-        lead="Six districts, one small Himalayan state — from sacred lakes at 5,000 m to tea gardens and Lepcha villages. Start your journey on M.G. Marg."
+        lead="Six districts, one small Himalayan state — from sacred lakes at 5,000 m to tea gardens, orchid conservatories and Lepcha villages. Start your journey on M.G. Marg."
       >Explore Gangtok <em>&amp; all of Sikkim.</em></PageHero>
 
-      <SubNav />
+      <section style={{ paddingBottom: 34 }}>
+        <div className="container">
+          <div className="facts-bar">
+            <div><span>Regions covered</span><b>6 Districts</b></div>
+            <div><span>Curated guide</span><b>{places.length} Attractions</b></div>
+            <div><span>Hotel base</span><b>1,650 m · M.G. Marg</b></div>
+            <div><span>Trip planning</span><b>Permits &amp; Travel Desk</b></div>
+          </div>
+        </div>
+      </section>
+
+      <SectionNav items={SUBNAV} label="Guide sections" />
 
       <section className="section" id="districts" style={{ scrollMarginTop: 136 }}>
         <div className="container">
           <div className="sec-head split">
             <div><span className="eyebrow">All 6 Districts</span><h2>Choose your <em className="accent">corner of Sikkim.</em></h2></div>
-            <p className="lead">Each district has its own landscapes, people and festivals. Tap a district for places to visit, distances and the best time to go.</p>
+            <p className="lead">Each district has its own landscapes, people and festivals. Tap a district card or read the full district-wise breakdown below for distances, seasons, routes and permits.</p>
           </div>
           <DistrictCards />
+
+          <div className="sec-head split" style={{ marginTop: 72, marginBottom: 34 }}>
+            <div><span className="eyebrow">District-Wise Full Directory</span><h3>All 6 districts at a <em className="accent">glance.</em></h3></div>
+            <p className="lead">Road distances calculated from Hotel Golden Pagoda on M.G. Marg, Gangtok.</p>
+          </div>
+          <div className="dist-dir">
+            {districts.map((d, i) => {
+              const dPlaces = places.filter(p => p.d === d.slug);
+              return (
+                <article className={`dist-card reveal d${(i % 2) + 1}`} key={d.slug}>
+                  <div className="dist-top">
+                    <div>
+                      <span className="dist-reg">{d.region} · HQ {d.hq}</span>
+                      <h3>{d.name} District</h3>
+                    </div>
+                    <span className={`pill ${d.permitTone}`}>{d.permitBadge}</span>
+                  </div>
+                  <div className="dist-specs">
+                    <div><span>From Hotel</span><b>{d.distance}</b></div>
+                    <div><span>Drive Time</span><b>{d.travelTime}</b></div>
+                    <div><span>Altitude</span><b>{d.altitude}</b></div>
+                    <div><span>Best Season</span><b>{d.bestSeasonShort}</b></div>
+                  </div>
+                  <p className="dist-over">{d.overview}</p>
+                  <dl className="dist-dl">
+                    <dt>Stay Plan</dt><dd>{d.stayPlan}</dd>
+                    <dt>How to Reach</dt><dd>{d.howToReach}</dd>
+                    <dt>Permits</dt><dd>{d.permit}</dd>
+                    <dt>{dPlaces.length} Places</dt>
+                    <dd className="dist-tags">
+                      {dPlaces.map(p => <span key={p.name}>{p.name}</span>)}
+                    </dd>
+                  </dl>
+                  <div className="dist-foot">
+                    <Link className="link-arrow" to={`/explore/${d.slug}`}>
+                      Open Full {d.name} Guide ({dPlaces.length} Places &amp; Itinerary) <ArrowFlat />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       <PlaceSearch />
+
+      <section className="section" id="seasons" style={{ scrollMarginTop: 136 }}>
+        <div className="container">
+          <div className="sec-head split">
+            <div><span className="eyebrow">Best Time to Visit</span><h2>Four seasons in <em className="accent">the Himalaya.</em></h2></div>
+            <p className="lead">Every month brings a different Sikkim — from spring rhododendrons and winter snow to crystal-clear autumn horizons.</p>
+          </div>
+          <div className="grid g4">
+            {SEASONS.map((s, i) => (
+              <div className={`value season-card reveal d${i + 1}`} key={s.season}>
+                <div className="ic"><Icon name={s.ic} /></div>
+                <span className="season-temp">{s.temp}</span>
+                <h4>{s.season}</h4>
+                <p style={{ fontSize: ".92rem", color: "var(--muted)" }}>{s.desc}</p>
+                <div className="season-best"><b>Best for:</b> {s.best}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section bg-ink" id="festivals" style={{ scrollMarginTop: 136 }}>
         <div className="container">
@@ -197,6 +363,26 @@ export default function Explore() {
           <div className="fest-wrap">
             {festivals.map((f, i) => (
               <div className={`fest reveal d${(i % 4) + 1}`} key={f.name}><span className="m">{f.m}</span><h4>{f.name}</h4><p>{f.desc}</p><span className="where"><Icon name="pin" />{f.where}</span></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-sand" id="itineraries" style={{ scrollMarginTop: 136 }}>
+        <div className="container">
+          <div className="sec-head split">
+            <div><span className="eyebrow">Sample Routes</span><h2>Suggested trips from <em className="accent">M.G. Marg.</em></h2></div>
+            <Link className="btn btn-ghost" to="/contact">Plan With Our Travel Desk <ArrowFlat /></Link>
+          </div>
+          <div className="grid g2">
+            {ITINERARIES.map((it, i) => (
+              <div className={`guide-card reveal d${(i % 2) + 1}`} key={it.h}>
+                <span className="km">{it.km}</span>
+                <div className="ic"><Icon name={it.ic} /></div>
+                <h4>{it.h}</h4>
+                <p style={{ fontSize: ".94rem", color: "var(--ink-2)", marginBottom: 14 }}>{it.lead}</p>
+                <ul>{it.items.map((step, k) => <li key={k}>{step}</li>)}</ul>
+              </div>
             ))}
           </div>
         </div>
@@ -235,11 +421,30 @@ export default function Explore() {
         </div>
       </section>
 
+      <section className="section bg-ink" id="flavours" style={{ scrollMarginTop: 136 }}>
+        <div className="container">
+          <div className="sec-head split">
+            <div><span className="eyebrow">Local Life</span><h2>Flavours, markets &amp; <em style={{ color: "var(--gold-l)" }}>mountain etiquette.</em></h2></div>
+            <p className="lead" style={{ color: "rgba(255,255,255,.72)" }}>From steaming momos and Temi first-flush tea to plastic-free Himalayan valleys — a quick primer on living like a local in Sikkim.</p>
+          </div>
+          <div className="fest-wrap">
+            {FLAVOURS.map((f, i) => (
+              <div className={`fest reveal d${(i % 4) + 1}`} key={f.name}>
+                <span className="m">{f.tag}</span>
+                <h4>{f.name}</h4>
+                <p>{f.desc}</p>
+                <span className="where"><Icon name="pin" />{f.where}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section bg-sand" id="documents" style={{ scrollMarginTop: 136 }}>
         <div className="container">
           <div className="sec-head split">
             <div><span className="eyebrow">Documents Guidelines</span><h2>Permits &amp; papers, <em className="accent">simplified.</em></h2></div>
-            <p className="lead">Parts of Sikkim border China, Nepal and Bhutan, so some areas need permits. Always carry an original photo ID and a few passport-size photographs.</p>
+            <p className="lead">Parts of Sikkim border China, Nepal and Bhutan, so some areas need permits. Carry an original photo ID (Voter ID, Passport or Driving Licence) and passport-size photographs.</p>
           </div>
           <table className="doc-table reveal">
             <thead><tr><th>Destination</th><th>Indian nationals</th><th>Foreign nationals</th><th>How to get it</th></tr></thead>
@@ -249,6 +454,13 @@ export default function Explore() {
               ))}
             </tbody>
           </table>
+          <div className="alert-strip" style={{ marginTop: 24, marginBottom: 0 }}>
+            <Icon name="info" />
+            <div>
+              <b>Important ID note for Protected Area Permits</b>
+              <p>PAN cards are not accepted at army/police permit check-posts, and Aadhaar alone is often declined for Nathu La and North Sikkim. Carry your original Passport, Voter ID, or Driving Licence (plus birth certificate/school ID for children) and 2–4 passport-size photos, submitted at least 24 hours in advance.</p>
+            </div>
+          </div>
           <p style={{ fontSize: ".85rem", color: "var(--muted)", marginTop: 16 }}>Rules change periodically — please confirm the latest requirements with Sikkim Tourism or our travel desk before travelling.</p>
         </div>
       </section>

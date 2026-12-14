@@ -111,16 +111,16 @@ export default function Contact() {
         containerStyle={{ paddingBottom: 130 }}
         crumbs={[{ label: "Contact Us" }]}
         eyebrow="Contact Us"
-        lead="Reservations, group stays, table bookings or travel help — our team replies quickly, 24 × 7."
+        lead="Reservations, group stays, table bookings or travel help — our team is happy to help."
       >We'd love to <em>hear from you.</em></PageHero>
 
       <section>
         <div className="container">
           <div className="contact-cards">
             <div className="c-card reveal d1"><div className="ic"><Icon name="pin" /></div><h4>Visit</h4><p>Hotel Golden Pagoda<br />M.G. Marg, Gangtok<br />Sikkim 737101</p></div>
-            <div className="c-card reveal d2"><div className="ic"><Icon name="phone" /></div><h4>Call</h4><p><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></p><p>Front desk · 24 × 7</p></div>
-            <div className="c-card reveal d3"><div className="ic"><Icon name="mail" /></div><h4>Email</h4><a href={`mailto:${C.email}`}>{C.email}</a><p>Replies within a few hours</p></div>
-            <div className="c-card reveal d4"><div className="ic"><Icon name="whatsapp" /></div><h4>WhatsApp</h4><a href={`https://wa.me/${C.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat with reservations</a><p>Quick answers on the go</p></div>
+            <div className="c-card reveal d2"><div className="ic"><Icon name="phone" /></div><h4>Call</h4><p><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></p><p>Front desk</p></div>
+            <div className="c-card reveal d3"><div className="ic"><Icon name="mail" /></div><h4>Email</h4><a href={`mailto:${C.email}`}>{C.email}</a></div>
+            <div className="c-card reveal d4"><div className="ic"><Icon name="whatsapp" /></div><h4>WhatsApp</h4><a href={`https://wa.me/${C.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat with reservations</a></div>
           </div>
         </div>
       </section>

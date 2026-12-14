@@ -35,7 +35,7 @@ const STANDARD = [
   ["wifi", "Free Wi-Fi", "Fast, complimentary internet throughout."],
   ["heater", "Room Heater", "Cosy warmth on chilly Himalayan nights."],
   ["tv", "Smart LED TV", "Satellite channels and streaming-ready."],
-  ["service", "24-hr Room Service", "Meals and tea whenever you need them."],
+  ["service", "Room Service", "Hot meals and Sikkimese tea brought straight to your door."],
 ];
 
 export default function Rooms() {

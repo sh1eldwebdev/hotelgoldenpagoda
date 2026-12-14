@@ -250,6 +250,18 @@ const ICONS = {
  "refresh": {
   "mode": "stroke",
   "d": "<path d=\"M23 4v6h-6M1 20v-6h6\"/><path d=\"M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15\"/>"
+ },
+ "zoomIn": {
+  "mode": "stroke",
+  "d": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3M11 8v6M8 11h6\"/>"
+ },
+ "zoomOut": {
+  "mode": "stroke",
+  "d": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3M8 11h6\"/>"
+ },
+ "close": {
+  "mode": "stroke",
+  "d": "<path d=\"M18 6L6 18M6 6l12 12\"/>"
  }
 };
 

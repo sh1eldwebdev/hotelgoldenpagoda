@@ -12,13 +12,13 @@ const SPOTS = [
   { n: "Hotel Golden Pagoda", s: "Our home on M.G. Marg", km: "0", q: C.mapQuery },
   { n: "M.G. Marg Promenade", s: "Shopping · cafés · evening walks", km: "0 min", q: "MG Marg, Gangtok" },
   { n: "Lal Bazaar", s: "Local market & handicrafts", km: "5 min", q: "Lal Bazaar, Gangtok" },
-  { n: "Ropeway (Deorali)", s: "Aerial views of Gangtok", km: "1.5 km", q: "Gangtok Ropeway Deorali" },
-  { n: "Namgyal Institute of Tibetology", s: "Museum & library", km: "3 km", q: "Namgyal Institute of Tibetology" },
+  { n: "Ropeway (Deorali)", s: "Aerial views of Gangtok", km: "2 km", q: "Gangtok Ropeway Deorali" },
+  { n: "Namgyal Institute of Tibetology", s: "Museum & library", km: "2.5 km", q: "Namgyal Institute of Tibetology" },
   { n: "Enchey Monastery", s: "200-year-old monastery", km: "3 km", q: "Enchey Monastery Gangtok" },
-  { n: "Hanuman Tok", s: "Temple & viewpoint", km: "8 km", q: "Hanuman Tok Gangtok" },
+  { n: "Hanuman Tok", s: "Temple & viewpoint", km: "9 km", q: "Hanuman Tok Gangtok" },
   { n: "Tashi View Point", s: "Kangchenjunga sunrise", km: "8 km", q: "Tashi View Point Gangtok" },
   { n: "Rumtek Monastery", s: "Seat of the Karmapa", km: "24 km", q: "Rumtek Monastery" },
-  { n: "Pakyong Airport", s: "Nearest airport", km: "32 km", q: "Pakyong Airport" },
+  { n: "Pakyong Airport", s: "Nearest airport", km: "30 km", q: "Pakyong Airport" },
   { n: "Bagdogra Airport", s: "Major airport", km: "124 km", q: "Bagdogra Airport" },
   { n: "NJP Railway Station", s: "Nearest railhead", km: "120 km", q: "New Jalpaiguri Railway Station" },
 ];
@@ -91,7 +91,7 @@ export default function About() {
             <div className="stats">
               <div className="stat"><b>0 m</b><span>from M.G. Marg</span></div>
               <div className="stat"><Count end={124} suffix=" km" /><span>from Bagdogra</span></div>
-              <div className="stat"><Count end={32} suffix=" km" /><span>from Pakyong Airport</span></div>
+              <div className="stat"><Count end={30} suffix=" km" /><span>from Pakyong Airport</span></div>
             </div>
           </div>
           <div className="collage reveal d2">

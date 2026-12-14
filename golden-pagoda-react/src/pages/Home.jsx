@@ -1,7 +1,7 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import BadgeCircle from "../components/BadgeCircle";
+import DiningFeature from "../components/DiningFeature";
 import Icon, { ArrowFlat } from "../components/Icon";
 import Count from "../components/Count";
 import Testimonials from "../components/Testimonials";
@@ -9,7 +9,6 @@ import { BookingBar, BookLink } from "../components/Booking";
 import { RoomCards, DistrictCards } from "../components/Cards";
 import { config as C } from "../data/data";
 import usePageMeta from "../hooks/usePageMeta";
-import useParallax from "../hooks/useParallax";
 
 const OG_IMAGE = "/hotel/facade/IMG_6882.jpg";
 
@@ -24,13 +23,13 @@ const JSON_LD = {
   address: { "@type": "PostalAddress", streetAddress: "M.G. Marg", addressLocality: "Gangtok", addressRegion: "Sikkim", postalCode: "737101", addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: 27.3289, longitude: 88.6122 },
   checkinTime: "12:00", checkoutTime: "11:00",
-  amenityFeature: ["Free Wi-Fi", "Room service", "All-day dining restaurant", "Rooftop restaurant & bar", "24-hour front desk"]
+  amenityFeature: ["Free Wi-Fi", "Room service", "All-day dining restaurant", "Rooftop restaurant & bar", "Front desk"]
     .map(name => ({ "@type": "LocationFeatureSpecification", name, value: true })),
 };
 const OG = { title: "Hotel Golden Pagoda — On M.G. Marg, Gangtok", description: "Stay in the heart of Gangtok, steps from M.G. Marg.", image: OG_IMAGE };
 
 const AMENITIES = [
-  ["service", "Room Service", "Hot meals and Sikkimese tea brought to your door, round the clock."],
+  ["service", "Room Service", "Hot meals and Sikkimese tea brought straight to your door."],
   ["dining", "All-Day Dining", "Indian, Sikkimese, Tibetan and continental favourites from breakfast to dinner."],
   ["rooftop", "Rooftop Restaurant & Bar", "Sundowners and dinner with views over Gangtok's twinkling ridges."],
   ["wifi", "Free Wi-Fi", "Complimentary high-speed internet in every room and public area."],
@@ -47,8 +46,6 @@ export default function Home() {
     keywords: "hotel on MG Marg Gangtok, hotel near MG Marg, hotel in Gangtok, Sikkim hotel, Golden Pagoda Gangtok",
     path: "/", og: OG, jsonLd: JSON_LD,
   });
-  const parallax = useRef(null);
-  useParallax(parallax);
 
   return (
     <main id="main">
@@ -75,10 +72,9 @@ export default function Home() {
             <h2>The address everyone in Gangtok <em className="accent">already knows.</em></h2>
             <p className="lead">Hotel Golden Pagoda sits on M.G. Marg — Gangtok's beloved, pedestrian-only boulevard. Step out for coffee, souvenirs and evening strolls; step back in to calm rooms, unhurried service and the flavours of Sikkim.</p>
             <p>We are a family-run hotel built on old-fashioned Himalayan hospitality: we remember your name, arrange your permits and point you to the momo stall the locals love.</p>
-            <div className="stats">
+            <div className="stats two">
               <div className="stat"><b>On</b><span>M.G. Marg itself</span></div>
               <div className="stat"><Count end={4} /><span>room categories</span></div>
-              <div className="stat"><Count end={24} suffix="/7" /><span>front desk</span></div>
             </div>
             <p style={{ marginTop: 30 }}><Link className="link-arrow" to="/about">Discover our story <ArrowFlat /></Link></p>
           </div>
@@ -112,22 +108,7 @@ export default function Home() {
       </section>
 
       {/* ===== DINING FEATURE ===== */}
-      <section className="feature-band">
-        <img ref={parallax} loading="lazy" src="/eastSikkimPhoto/Thambi-Viewpoint.webp" alt="Panoramic mountain ridges across Sikkim" />
-        <div className="container">
-          <div className="reveal">
-            <span className="eyebrow">Rooftop Restaurant &amp; Bar</span>
-            <h2>Dinner with a view of the <em style={{ color: "var(--gold-l)" }}>whole of Gangtok.</em></h2>
-            <p>From steaming thukpa and hand-folded momos to tandoor classics and continental plates — paired with local brews and the city lights beneath you.</p>
-            <div className="hours">
-              <div><b>7 – 10:30 am</b><span>Breakfast</span></div>
-              <div><b>12 – 3 pm</b><span>Lunch</span></div>
-              <div><b>7 – 10:30 pm</b><span>Dinner &amp; Bar</span></div>
-            </div>
-            <Link className="btn btn-gold" to="/contact">Reserve a Table</Link>
-          </div>
-        </div>
-      </section>
+      <DiningFeature />
 
       {/* ===== EXPLORE TEASER ===== */}
       <section className="section">

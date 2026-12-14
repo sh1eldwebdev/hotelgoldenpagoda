@@ -171,7 +171,7 @@ function Footer() {
             <li><Icon name="pin" /><span>{C.address}</span></li>
             <li><Icon name="phone" /><span><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></span></li>
             <li><Icon name="mail" /><a href={`mailto:${C.email}`}>{C.email}</a></li>
-            <li><Icon name="clock" /><span>Front desk open 24 × 7</span></li>
+            <li><Icon name="clock" /><span>Check-in 12:00 noon · Check-out 11:00 am</span></li>
           </ul>
           <BookLink className="btn btn-gold btn-sm" style={{ marginTop: 14 }}>Check Availability</BookLink></div>
         </div>

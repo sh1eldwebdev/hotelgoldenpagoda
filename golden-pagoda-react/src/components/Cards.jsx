@@ -34,10 +34,14 @@ export const RoomCards = ({ skip }) => rooms.filter(r => r.slug !== skip).map((r
 export const DistrictCards = () => (
   <div className="dest-grid">
     {districts.map((d, i) => (
-      <Link key={d.slug} className={`dest ${i < 2 ? "wide" : ""} reveal d${(i % 3) + 1}`} to={`/explore/${d.slug}`}>
+      <Link key={d.slug} className={`dest reveal d${(i % 2) + 1}`} to={`/explore/${d.slug}`}>
         <img loading="lazy" src={P(d.photo, 1000)} alt={`${d.name} district, ${d.region}`} />
         <span className="arrow"><Icon name="arrow" /></span>
-        <div className="in"><small>{d.region}</small><h3>{d.name}</h3><p>{d.intro.split(". ")[0]}.</p></div>
+        <div className="in">
+          <small>{d.region} · {d.distance}</small>
+          <h3>{d.name}</h3>
+          <p>{d.bestFor} — {d.intro.split(". ")[0]}.</p>
+        </div>
       </Link>
     ))}
   </div>
