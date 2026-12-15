@@ -86,7 +86,7 @@ function WeatherCard({ l, d }) {
   const rainToday = dl.precipitation_sum[0], snowToday = dl.snowfall_sum[0];
   return (
     <article className={`wx ${l.feature ? "feature" : ""}`}>
-      <div className="top-row"><div><h4>{l.name}</h4><span className="sub">{l.sub}</span></div><span className="wico"><WxIcon k={icon} /></span></div>
+      <div className="top-row"><div><h3>{l.name}</h3><span className="sub">{l.sub}</span></div><span className="wico"><WxIcon k={icon} /></span></div>
       <div className="temp">{Math.round(c.temperature_2m)}°</div>
       <div className="cond">{label} · feels {Math.round(c.apparent_temperature)}°</div>
       <RiskChip mm={rainToday} snow={snowToday} />
@@ -105,7 +105,7 @@ function FiveDayOutlook({ dl }) {
       <div className="wx-outlook-head">
         <div>
           <span className="sub">5-Day Outlook</span>
-          <h4>Gangtok · M.G. Marg</h4>
+          <h3>Gangtok · M.G. Marg</h3>
         </div>
         <span>Daily highs &amp; lows</span>
       </div>
@@ -179,7 +179,7 @@ export default function LiveConditions() {
   return (
     <main id="main">
       <PageHero
-        img="/northSikkimPhoto/Kala-Patthar.jpg"
+        img="/northSikkimPhoto/Kala-Patthar.webp"
         alt="Snow-capped Himalayan peaks above the clouds in Sikkim"
         style={{ minHeight: "clamp(400px,58vh,560px)" }}
         crumbs={[{ label: "Live Conditions" }]}

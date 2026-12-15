@@ -20,8 +20,8 @@ export function RoomCard({ r, i }) {
         <h3><Link to={url}>{r.name}</Link></h3>
         <p>{r.short}</p>
         <div className="foot">
-          <Link className="link-arrow" to={url}>View Room <Icon name="arrow" /></Link>
-          <BookLink className="btn btn-sm">Book</BookLink>
+          <Link className="link-arrow" to={url} aria-label={`View ${r.name}`}>View Room <Icon name="arrow" /></Link>
+          <BookLink className="btn btn-sm" aria-label={`Book ${r.name}`}>Book</BookLink>
         </div>
       </div>
     </article>

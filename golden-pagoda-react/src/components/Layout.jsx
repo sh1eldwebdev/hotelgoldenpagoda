@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { config as C, rooms, districts } from "../data/data";
 import Icon from "./Icon";
@@ -24,7 +24,7 @@ const sectionOf = path => {
 const Brand = () => (
   <>
     <span className="brand-mark">
-      <img src="/logo.png" width="1024" height="724" alt="" aria-hidden="true" />
+      <img src="/logo.webp" width="256" height="181" alt="" aria-hidden="true" />
     </span>
     <span><span className="brand-name">Hotel Golden Pagoda</span><span className="brand-sub">M.G. Marg · Gangtok</span></span>
   </>
@@ -134,7 +134,9 @@ export default function Layout() {
         <BookLink className="btn btn-gold" style={{ marginTop: 30, alignSelf: "flex-start" }}>Book Your Stay <Icon name="arrow" /></BookLink>
       </div>
 
-      <Outlet />
+      <Suspense fallback={<main id="main" style={{ minHeight: "70vh" }} />}>
+        <Outlet />
+      </Suspense>
 
       <Footer />
 
@@ -157,7 +159,7 @@ function Footer() {
       <div className="container">
         <div className="f-top">
           <div>
-            <Link className="brand" to="/"><Brand /></Link>
+            <Link className="brand" to="/" aria-label="Hotel Golden Pagoda — Home"><Brand /></Link>
             <p style={{ maxWidth: 340 }}>A warm Sikkimese welcome in the heart of Gangtok — steps from M.G. Marg's cafés, monasteries and mountain views.</p>
             <div className="socials">
               <a href={C.socials.instagram} aria-label="Instagram"><Icon name="insta" /></a>
@@ -166,20 +168,20 @@ function Footer() {
               <a href={C.socials.google} aria-label="Google reviews"><Icon name="g" /></a>
             </div>
           </div>
-          <div><h4>The Hotel</h4><ul>
+          <div><h3>The Hotel</h3><ul>
             <li><Link to="/about">Our Story</Link></li>
             <li><Link to="/rooms">Rooms &amp; Suites</Link></li>
             {rooms.map(r => <li key={r.slug}><Link to={`/rooms/${r.slug}`}>{r.name}</Link></li>)}
             <li><Link to="/#amenities">Amenities</Link></li>
           </ul></div>
-          <div><h4>Explore</h4><ul>
+          <div><h3>Explore</h3><ul>
             <li><Link to="/explore">Explore Sikkim</Link></li>
             {districts.map(d => <li key={d.slug}><Link to={`/explore/${d.slug}`}>{d.name}</Link></li>)}
             <li><Link to="/live-conditions">Live Weather &amp; Roads</Link></li>
           </ul></div>
-          <div><h4>Get in Touch</h4><ul className="f-contact">
+          <div><h3>Get in Touch</h3><ul className="f-contact">
             <li><Icon name="pin" /><span>{C.address}</span></li>
-            <li><Icon name="phone" /><span><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></span></li>
+            <li><Icon name="phone" /><span className="f-phones"><a href={`tel:${C.phoneHref}`}>{C.phone}</a><a href={`tel:${C.landlineHref}`}>{C.landline}</a></span></li>
             <li><Icon name="mail" /><a href={`mailto:${C.email}`}>{C.email}</a></li>
           </ul>
           <BookLink className="btn btn-gold btn-sm" style={{ marginTop: 14 }}>Check Availability</BookLink></div>

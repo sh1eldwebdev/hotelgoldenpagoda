@@ -63,8 +63,8 @@ export default function Home() {
       <section className="section">
         <div className="container split">
           <div className="collage reveal">
-            <div className="media main"><img loading="lazy" src="/hotel/king/IMG_7059.jpg" alt="King guest room at Hotel Golden Pagoda" /></div>
-            <div className="media sub"><img loading="lazy" src="/eastSikkimPhoto/mg-marg.jpg" alt="M.G. Marg pedestrian promenade in Gangtok" /></div>
+            <div className="media main"><img loading="lazy" src="/hotel/king/IMG_7059.webp" srcSet="/hotel/king/IMG_7059-sm.webp 720w, /hotel/king/IMG_7059.webp 1080w" sizes="(max-width: 600px) 85vw, 480px" alt="King guest room at Hotel Golden Pagoda" /></div>
+            <div className="media sub"><img loading="lazy" src="/eastSikkimPhoto/mg-marg.webp" srcSet="/eastSikkimPhoto/mg-marg-sm.webp 540w, /eastSikkimPhoto/mg-marg.webp 736w" sizes="(max-width: 600px) 48vw, 280px" alt="M.G. Marg pedestrian promenade in Gangtok" /></div>
             <BadgeCircle text="ON M.G. MARG · GANGTOK · SIKKIM ·" />
           </div>
           <div className="reveal d2">
@@ -90,7 +90,7 @@ export default function Home() {
           </div>
           <div className="amenities reveal">
             {AMENITIES.map(([ic, h, p]) => (
-              <div className="amenity" key={h}><div className="ic"><Icon name={ic} /></div><h4>{h}</h4><p>{p}</p></div>
+              <div className="amenity" key={h}><div className="ic"><Icon name={ic} /></div><h3>{h}</h3><p>{p}</p></div>
             ))}
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function Home() {
       <section className="section tight">
         <div className="container">
           <div className="cta-band reveal">
-            <img loading="lazy" src="/eastSikkimPhoto/nathula-pass.jpg" alt="" />
+            <img loading="lazy" src="/eastSikkimPhoto/nathula-pass.webp" alt="" />
             <div className="row">
               <div>
                 <span className="eyebrow" style={{ color: "var(--gold-l)" }}>Plan with confidence</span>

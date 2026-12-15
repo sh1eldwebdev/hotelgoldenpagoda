@@ -79,7 +79,7 @@ function DistrictPage({ d }) {
             {d.highlights.map(([ic, title, desc], i) => (
               <div className={`value reveal d${i + 1}`} key={title}>
                 <div className="ic"><Icon name={ic} /></div>
-                <h4>{title}</h4>
+                <h3>{title}</h3>
                 <p style={{ fontSize: ".95rem", color: "var(--ink-2)", margin: 0 }}>{desc}</p>
               </div>
             ))}
@@ -132,27 +132,27 @@ function DistrictPage({ d }) {
             <div className="guide-card reveal d1">
               <span className="km">{d.stayPlanShort}</span>
               <div className="ic"><Icon name="compass" /></div>
-              <h4>Suggested Itinerary</h4>
+              <h3>Suggested Itinerary</h3>
               <p style={{ fontSize: ".98rem", color: "var(--ink-2)", marginBottom: 14, fontWeight: 500 }}>{d.stayPlan}</p>
               <ul>{d.itinerary.map((step, k) => <li key={k}>{step}</li>)}</ul>
             </div>
             <div className="guide-card reveal d2">
               <span className="km">{d.distance.split(" (")[0]}</span>
               <div className="ic"><Icon name="car" /></div>
-              <h4>Getting There from M.G. Marg</h4>
+              <h3>Getting There from M.G. Marg</h3>
               <p style={{ fontSize: ".98rem", color: "var(--ink-2)", marginBottom: 14, fontWeight: 500 }}>{d.travelTime}</p>
               <p style={{ fontSize: "1rem", color: "var(--ink-2)", margin: 0 }}>{d.howToReach}</p>
             </div>
             <div className="guide-card reveal d1">
               <span className="km">{d.hq}</span>
               <div className="ic"><Icon name="mountain" /></div>
-              <h4>Best Season &amp; Climate</h4>
+              <h3>Best Season &amp; Climate</h3>
               <p style={{ fontSize: ".98rem", color: "var(--ink-2)", marginBottom: 14, fontWeight: 500 }}>{d.bestSeasonShort}</p>
               <p style={{ fontSize: "1rem", color: "var(--ink-2)", margin: 0 }}>{d.bestSeason}</p>
             </div>
             <div className="guide-card reveal d2">
               <div className="ic"><Icon name="shield" /></div>
-              <h4>Permits &amp; Entry Rules</h4>
+              <h3>Permits &amp; Entry Rules</h3>
               <p style={{ marginBottom: 14 }}><span className={`pill ${d.permitTone}`}>{d.permitBadge}</span></p>
               <p style={{ fontSize: "1rem", color: "var(--ink-2)", marginBottom: 16 }}>{d.permit}</p>
               <Link className="link-arrow" to="/explore#documents">See Full Sikkim Permit Table <ArrowFlat /></Link>
@@ -170,7 +170,7 @@ function DistrictPage({ d }) {
           <div className="tips two">
             {d.tips.map(([h, p], i) => (
               <div className={`tip reveal d${(i % 2) + 1}`} key={h}>
-                <h4>{h}</h4>
+                <h3>{h}</h3>
                 <p>{p}</p>
               </div>
             ))}
@@ -194,7 +194,7 @@ function DistrictPage({ d }) {
       <section className="section tight">
         <div className="container">
           <div className="cta-band reveal">
-            <img loading="lazy" src="/hotel/facade/IMG_6882.jpg" alt="" />
+            <img loading="lazy" src="/hotel/facade/IMG_6882.webp" alt="" />
             <div className="row">
               <div><span className="eyebrow" style={{ color: "var(--gold-l)" }}>Start from M.G. Marg</span><h2>Make Gangtok your base camp.</h2><p>Our travel desk plans permits, cabs and day trips across all six districts.</p></div>
               <div className="actions"><BookLink className="btn btn-gold">Book Your Stay</BookLink><Link className="btn btn-light" to="/contact">Plan a Trip</Link></div>

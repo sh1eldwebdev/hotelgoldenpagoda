@@ -32,63 +32,63 @@ export const img = src => src;
 
 export const photos = {
   // Districts
-  gangtokDist: "/eastSikkimPhoto/Do-Drul-Chorten.png",
+  gangtokDist: "/eastSikkimPhoto/Do-Drul-Chorten.webp",
   manganDist: "/northSikkimPhoto/thangu-valley.webp",
-  namchiDist: "/southSikkimPhoto/ravangla-buddha-park.jpg",
-  gyalshingDist: "/westSikkimPhoto/pemayangtse-monastery.jpg",
+  namchiDist: "/southSikkimPhoto/ravangla-buddha-park.webp",
+  gyalshingDist: "/westSikkimPhoto/pemayangtse-monastery.webp",
   pakyongDist: "/eastSikkimPhoto/Thambi-Viewpoint.webp",
-  sorengDist: "/westSikkimPhoto/Soreng.jpg",
+  sorengDist: "/westSikkimPhoto/Soreng.webp",
 
   // Gangtok & Pakyong places
-  mgMarg: "/eastSikkimPhoto/mg-marg.jpg",
+  mgMarg: "/eastSikkimPhoto/mg-marg.webp",
   orchidarium: "/eastSikkimPhoto/orchidarium.webp",
-  hotelExterior: "/hotel/facade/IMG_6854.jpg",
-  rumtek: "/eastSikkimPhoto/rumtek-monastery.jpg",
-  enchey: "/eastSikkimPhoto/Enchey-Monastery.png",
-  tsomgo: "/eastSikkimPhoto/tsomgo-lake.jpg",
-  nathula: "/eastSikkimPhoto/nathula-pass.jpg",
-  tibetology: "/eastSikkimPhoto/Tibetology-Institute.jpg",
-  fambongLho: "/eastSikkimPhoto/Fambong-Lho-Sanctuary.jpg",
-  tashiView: "/eastSikkimPhoto/tashi-view-point.jpg",
-  banjhakri: "/eastSikkimPhoto/banjhakiri-falls.jpg",
-  zuluk: "/eastSikkimPhoto/Zuluk.png",
+  hotelExterior: "/hotel/facade/IMG_6854.webp",
+  rumtek: "/eastSikkimPhoto/rumtek-monastery.webp",
+  enchey: "/eastSikkimPhoto/Enchey-Monastery.webp",
+  tsomgo: "/eastSikkimPhoto/tsomgo-lake.webp",
+  nathula: "/eastSikkimPhoto/nathula-pass.webp",
+  tibetology: "/eastSikkimPhoto/Tibetology-Institute.webp",
+  fambongLho: "/eastSikkimPhoto/Fambong-Lho-Sanctuary.webp",
+  tashiView: "/eastSikkimPhoto/tashi-view-point.webp",
+  banjhakri: "/eastSikkimPhoto/banjhakiri-falls.webp",
+  zuluk: "/eastSikkimPhoto/Zuluk.webp",
   thambi: "/eastSikkimPhoto/Thambi-Viewpoint.webp",
-  gnathang: "/eastSikkimPhoto/Gnathang-Valley.jpg",
-  kupupLake: "/eastSikkimPhoto/kupup_lake.png",
-  pastanga: "/eastSikkimPhoto/Pastanga.jpg",
-  menmecho: "/eastSikkimPhoto/Menmecho-Lake.jpg",
+  gnathang: "/eastSikkimPhoto/Gnathang-Valley.webp",
+  kupupLake: "/eastSikkimPhoto/kupup_lake.webp",
+  pastanga: "/eastSikkimPhoto/Pastanga.webp",
+  menmecho: "/eastSikkimPhoto/Menmecho-Lake.webp",
 
   // Mangan places
-  yumthang: "/northSikkimPhoto/yumthang-valley.jpg",
-  gurudongmar: "/northSikkimPhoto/gurudongmar-lake.jpg",
-  lachung: "/northSikkimPhoto/Lachung-Monastery.jpg",
-  zeroPoint: "/northSikkimPhoto/zero-point.jpg",
+  yumthang: "/northSikkimPhoto/yumthang-valley.webp",
+  gurudongmar: "/northSikkimPhoto/gurudongmar-lake.webp",
+  lachung: "/northSikkimPhoto/Lachung-Monastery.webp",
+  zeroPoint: "/northSikkimPhoto/zero-point.webp",
   singhik: "/northSikkimPhoto/Singhik.webp",
-  nagaFalls: "/northSikkimPhoto/Naga-Falls.jpg",
-  shingba: "/northSikkimPhoto/Shingba-Sanctuary.jpg",
+  nagaFalls: "/northSikkimPhoto/Naga-Falls.webp",
+  shingba: "/northSikkimPhoto/Shingba-Sanctuary.webp",
 
   // Namchi places
-  charDham: "/southSikkimPhoto/char-dham.jpg",
+  charDham: "/southSikkimPhoto/char-dham.webp",
   samdruptse: "/southSikkimPhoto/Samdruptse-Hill.webp",
-  temi: "/southSikkimPhoto/temi-tarku.jpg",
-  buddhaPark: "/southSikkimPhoto/ravangla-buddha-park.jpg",
-  tendong: "/southSikkimPhoto/Damthang.jpg",
-  maenam: "/southSikkimPhoto/Maenam-Hill.jpg",
+  temi: "/southSikkimPhoto/temi-tarku.webp",
+  buddhaPark: "/southSikkimPhoto/ravangla-buddha-park.webp",
+  tendong: "/southSikkimPhoto/Damthang.webp",
+  maenam: "/southSikkimPhoto/Maenam-Hill.webp",
 
   // Gyalshing & Soreng places
-  pemayangtse: "/westSikkimPhoto/pemayangtse-monastery.jpg",
-  rabdentse: "/westSikkimPhoto/rabdentse-ruins.jpg",
-  pelling: "/westSikkimPhoto/Sangachoeling-Monastery.jpg",
-  pellingSkywalk: "/westSikkimPhoto/Pelling.jpg",
-  khecheopalri: "/westSikkimPhoto/khecheopalri-lake.jpg",
+  pemayangtse: "/westSikkimPhoto/pemayangtse-monastery.webp",
+  rabdentse: "/westSikkimPhoto/rabdentse-ruins.webp",
+  pelling: "/westSikkimPhoto/Sangachoeling-Monastery.webp",
+  pellingSkywalk: "/westSikkimPhoto/Pelling.webp",
+  khecheopalri: "/westSikkimPhoto/khecheopalri-lake.webp",
   yuksom: "/westSikkimPhoto/Norbugang-Throne.webp",
-  kanchenjungaFalls: "/westSikkimPhoto/Kanchenjunga-Falls.jpg",
+  kanchenjungaFalls: "/westSikkimPhoto/Kanchenjunga-Falls.webp",
   barsey: "/westSikkimPhoto/Varsey-Sanctuary.webp",
-  hilley: "/westSikkimPhoto/Singalila-Park.jpg",
+  hilley: "/westSikkimPhoto/Singalila-Park.webp",
   rinchenpong: "/westSikkimPhoto/Rinchenpong.avif",
-  chakung: "/westSikkimPhoto/Chakung-Temple.jpg",
-  sorengTown: "/westSikkimPhoto/Soreng.jpg",
-  kaluk: "/westSikkimPhoto/Kaluk.jpg"
+  chakung: "/westSikkimPhoto/Chakung-Temple.webp",
+  sorengTown: "/westSikkimPhoto/Soreng.webp",
+  kaluk: "/westSikkimPhoto/Kaluk.webp"
 };
 
 /* ---- Rooms (4 categories) ---- */
@@ -101,12 +101,12 @@ export const rooms = [
     long: "Our King Large Rooms offer the most floor space in the house — pairing warm parquet wood flooring and handcrafted detailing with a dedicated seating corner, coffee table, tea kettle station and modern glass-enclosed shower bathroom. Ideal for couples and families wanting extra room to relax after exploring Sikkim.",
     size: "Spacious", bed: "King Bed", guests: "2 Adults + 1 Child", view: "City / Promenade",
     photos: [
-      "/hotel/king-large/IMG_4827.jpg",
-      "/hotel/king-large/IMG_4832.jpg",
-      "/hotel/king-large/IMG_4840.jpg",
-      "/hotel/king-large/IMG_4841.jpg",
-      "/hotel/king-large/IMG_7044.jpg",
-      "/hotel/king-large/IMG_7208.jpg"
+      "/hotel/king-large/IMG_4827.webp",
+      "/hotel/king-large/IMG_4832.webp",
+      "/hotel/king-large/IMG_4840.webp",
+      "/hotel/king-large/IMG_4841.webp",
+      "/hotel/king-large/IMG_7044.webp",
+      "/hotel/king-large/IMG_7208.webp"
     ],
     amenities: ["wifi", "tv", "kettle", "heater", "bath", "safe", "towel", "phone", "service", "sofa"],
     facilities: ["Lounge seating corner", "Parquet wooden flooring", "Glass-enclosed hot-water shower", "Tea & coffee kettle station", "Daily housekeeping & room service", "Luggage rack & full wardrobe"]
@@ -119,12 +119,12 @@ export const rooms = [
     long: "Designed around rich timber accents and soft natural light, our King Rooms feature a comfortable king bed, an inviting window-side lounge chair with coffee table, wardrobe storage and a crisp en-suite bathroom with hot-water geyser and glass shower enclosure.",
     size: "Generous", bed: "King Bed", guests: "2 Adults + 1 Child", view: "City / Hills",
     photos: [
-      "/hotel/king/IMG_7059.jpg",
-      "/hotel/king/IMG_7078.jpg",
-      "/hotel/king/IMG_7067.jpg",
-      "/hotel/king/IMG_7087.jpg",
-      "/hotel/king/IMG_6992.jpg",
-      "/hotel/king/IMG_6995.jpg"
+      "/hotel/king/IMG_7059.webp",
+      "/hotel/king/IMG_7078.webp",
+      "/hotel/king/IMG_7067.webp",
+      "/hotel/king/IMG_7087.webp",
+      "/hotel/king/IMG_6992.webp",
+      "/hotel/king/IMG_6995.webp"
     ],
     amenities: ["wifi", "tv", "kettle", "heater", "bath", "safe", "towel", "phone", "service"],
     facilities: ["Window-side armchair & table", "Parquet wooden flooring", "Tea & coffee kettle station", "Glass-enclosed hot-water shower", "Daily housekeeping & room service", "Room heater in winter"]
@@ -137,11 +137,11 @@ export const rooms = [
     long: "Our Queen Rooms combine bright Himalayan daylight with warm timber beams and tailored furnishings. Enjoy morning tea at your window-side café table overlooking Gangtok's hillside architecture before stepping down to M.G. Marg.",
     size: "Classic", bed: "Queen Bed", guests: "2 Adults", view: "Town / Rooftops",
     photos: [
-      "/hotel/queen/IMG_7215.jpg",
-      "/hotel/queen/IMG_7029.jpg",
-      "/hotel/queen/IMG_7222.jpg",
-      "/hotel/queen/IMG_7224.jpg",
-      "/hotel/queen/IMG_7208.jpg"
+      "/hotel/queen/IMG_7215.webp",
+      "/hotel/queen/IMG_7029.webp",
+      "/hotel/queen/IMG_7222.webp",
+      "/hotel/queen/IMG_7224.webp",
+      "/hotel/queen/IMG_7208.webp"
     ],
     amenities: ["wifi", "tv", "kettle", "heater", "shower", "safe", "towel", "phone", "service"],
     facilities: ["Hillside & rooftop window views", "Window-side table & seating", "Tea & coffee kettle station", "Hot & cold running water", "Daily housekeeping & room service", "Room heater in winter"]
@@ -154,12 +154,12 @@ export const rooms = [
     long: "Compact, sunlit and thoughtfully laid out, our Standard Rooms are ideal for solo travellers and couples who spend their days out in Gangtok and Sikkim. Features warm timber-paneled walls, a window seating nook, dressing mirror and a fresh modern shower room.",
     size: "Cosy", bed: "Double Bed", guests: "2 Adults", view: "City / Courtyard",
     photos: [
-      "/hotel/standard/IMG_7180.jpg",
-      "/hotel/standard/IMG_7154.jpg",
-      "/hotel/standard/IMG_7167.jpg",
-      "/hotel/standard/IMG_7177.jpg",
-      "/hotel/standard/IMG_7158.jpg",
-      "/hotel/standard/IMG_7164.jpg"
+      "/hotel/standard/IMG_7180.webp",
+      "/hotel/standard/IMG_7154.webp",
+      "/hotel/standard/IMG_7167.webp",
+      "/hotel/standard/IMG_7177.webp",
+      "/hotel/standard/IMG_7158.webp",
+      "/hotel/standard/IMG_7164.webp"
     ],
     amenities: ["wifi", "tv", "kettle", "heater", "shower", "towel", "phone", "service"],
     facilities: ["Timber-paneled headboard", "Dressing mirror & window table", "Glass-partition hot-water shower", "Daily housekeeping", "Room service", "Room heater in winter"]
@@ -574,18 +574,21 @@ export const roads = {
 export const diningSlides = [
   {
     src: photos.hotelExterior,
+    sm: "/hotel/facade/IMG_6854-sm.webp",
     alt: "Exterior facade of Hotel Golden Pagoda on M.G. Marg, Gangtok"
   },
   {
-    src: "/hotel/king-large/IMG_4827.jpg",
+    src: "/hotel/king-large/IMG_4827.webp",
+    sm: "/hotel/king-large/IMG_4827-sm.webp",
     alt: "King Large guest room at Hotel Golden Pagoda, M.G. Marg"
   },
   {
-    src: "/hotel/queen/IMG_7222.jpg",
+    src: "/hotel/queen/IMG_7222.webp",
+    sm: "/hotel/queen/IMG_7222-sm.webp",
     alt: "Queen guest room overlooking Gangtok rooftops and hills"
   },
   {
-    src: "/hotel/king-large/IMG_4832.jpg",
+    src: "/hotel/king-large/IMG_4832.webp",
     alt: "King Large room seating corner at Hotel Golden Pagoda"
   }
 ];

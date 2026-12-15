@@ -345,7 +345,7 @@ export default function Explore() {
               <div className={`value season-card reveal d${i + 1}`} key={s.season}>
                 <div className="ic"><Icon name={s.ic} /></div>
                 <span className="season-temp">{s.temp}</span>
-                <h4>{s.season}</h4>
+                <h3>{s.season}</h3>
                 <p style={{ fontSize: ".92rem", color: "var(--muted)" }}>{s.desc}</p>
                 <div className="season-best"><b>Best for:</b> {s.best}</div>
               </div>
@@ -362,7 +362,7 @@ export default function Explore() {
           </div>
           <div className="fest-wrap">
             {festivals.map((f, i) => (
-              <div className={`fest reveal d${(i % 4) + 1}`} key={f.name}><span className="m">{f.m}</span><h4>{f.name}</h4><p>{f.desc}</p><span className="where"><Icon name="pin" />{f.where}</span></div>
+              <div className={`fest reveal d${(i % 4) + 1}`} key={f.name}><span className="m">{f.m}</span><h3>{f.name}</h3><p>{f.desc}</p><span className="where"><Icon name="pin" />{f.where}</span></div>
             ))}
           </div>
         </div>
@@ -379,7 +379,7 @@ export default function Explore() {
               <div className={`guide-card reveal d${(i % 2) + 1}`} key={it.h}>
                 <span className="km">{it.km}</span>
                 <div className="ic"><Icon name={it.ic} /></div>
-                <h4>{it.h}</h4>
+                <h3>{it.h}</h3>
                 <p style={{ fontSize: ".94rem", color: "var(--ink-2)", marginBottom: 14 }}>{it.lead}</p>
                 <ul>{it.items.map((step, k) => <li key={k}>{step}</li>)}</ul>
               </div>
@@ -397,13 +397,13 @@ export default function Explore() {
           <div className="grid g4">
             {GUIDES.map((g, i) => (
               <div className={`guide-card reveal d${i + 1}`} key={g.h}>
-                <span className="km">{g.km}</span><div className="ic"><Icon name={g.ic} /></div><h4>{g.h}</h4>
+                <span className="km">{g.km}</span><div className="ic"><Icon name={g.ic} /></div><h3>{g.h}</h3>
                 <ul>{g.items.map((it, k) => <li key={k}>{it}</li>)}</ul>
               </div>
             ))}
           </div>
           <div className="split" style={{ marginTop: 80 }}>
-            <div className="media reveal" style={{ aspectRatio: "16/11", borderRadius: "var(--r-l)" }}><img loading="lazy" src="/hotel/queen/IMG_7222.jpg" alt="Sunny guest room overlooking Gangtok at Hotel Golden Pagoda" /></div>
+            <div className="media reveal" style={{ aspectRatio: "16/11", borderRadius: "var(--r-l)" }}><img loading="lazy" src="/hotel/queen/IMG_7222.webp" alt="Sunny guest room overlooking Gangtok at Hotel Golden Pagoda" /></div>
             <div className="reveal d2">
               <span className="eyebrow">Where to stay</span>
               <h3 style={{ fontSize: "clamp(1.8rem,3vw,2.4rem)" }}>Base yourself in Gangtok, branch out from there.</h3>
@@ -431,7 +431,7 @@ export default function Explore() {
             {FLAVOURS.map((f, i) => (
               <div className={`fest reveal d${(i % 4) + 1}`} key={f.name}>
                 <span className="m">{f.tag}</span>
-                <h4>{f.name}</h4>
+                <h3>{f.name}</h3>
                 <p>{f.desc}</p>
                 <span className="where"><Icon name="pin" />{f.where}</span>
               </div>
@@ -469,7 +469,7 @@ export default function Explore() {
         <div className="container">
           <div className="sec-head center"><span className="eyebrow">Smart Tips</span><h2>Travel like a local</h2></div>
           <div className="tips">
-            {TIPS.map(([h, p], i) => <div className={`tip reveal d${(i % 3) + 1}`} key={h}><h4>{h}</h4><p>{p}</p></div>)}
+            {TIPS.map(([h, p], i) => <div className={`tip reveal d${(i % 3) + 1}`} key={h}><h3>{h}</h3><p>{p}</p></div>)}
           </div>
         </div>
       </section>

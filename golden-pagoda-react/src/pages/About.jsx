@@ -75,7 +75,7 @@ export default function About() {
   return (
     <main id="main">
       <PageHero
-        img="/hotel/facade/IMG_6854.jpg"
+        img="/hotel/facade/IMG_6854.webp"
         alt="Hotel Golden Pagoda building on M.G. Marg, Gangtok"
         crumbs={[{ label: "About Us" }]}
         eyebrow="About Hotel Golden Pagoda"
@@ -97,8 +97,8 @@ export default function About() {
             </div>
           </div>
           <div className="collage reveal d2">
-            <div className="media main"><img loading="lazy" src="/hotel/facade/IMG_6863.jpg" alt="Hotel Golden Pagoda facade on M.G. Marg, Gangtok" /></div>
-            <div className="media sub"><img loading="lazy" src="/hotel/king/IMG_7078.jpg" alt="Sunlit seating corner and tea station in a King room" /></div>
+            <div className="media main"><img loading="lazy" src="/hotel/facade/IMG_6863.webp" alt="Hotel Golden Pagoda facade on M.G. Marg, Gangtok" /></div>
+            <div className="media sub"><img loading="lazy" src="/hotel/king/IMG_7078.webp" alt="Sunlit seating corner and tea station in a King room" /></div>
             <BadgeCircle text="FAMILY RUN · SIKKIMESE HOSPITALITY ·" />
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function About() {
             <p className="lead">M.G. Marg is more than a street — it's Gangtok's living room. Staying here means you never need a taxi for an evening out.</p></div>
           <div className="grid g4">
             {VALUES.map(([ic, h, p], i) => (
-              <div className={`value reveal d${i + 1}`} key={h}><div className="ic"><Icon name={ic} /></div><h4>{h}</h4><p>{p}</p></div>
+              <div className={`value reveal d${i + 1}`} key={h}><div className="ic"><Icon name={ic} /></div><h3>{h}</h3><p>{p}</p></div>
             ))}
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function About() {
       <section className="section tight">
         <div className="container">
           <div className="cta-band reveal">
-            <img loading="lazy" src="/hotel/facade/IMG_6885.jpg" alt="" />
+            <img loading="lazy" src="/hotel/facade/IMG_6885.webp" alt="" />
             <div className="row">
               <div><span className="eyebrow" style={{ color: "var(--gold-l)" }}>Your stay awaits</span><h2>Stay at the centre of it all.</h2><p>Book direct for our best available rates and a little extra Sikkimese warmth.</p></div>
               <div className="actions"><BookLink className="btn btn-gold">Book Now</BookLink><Link className="btn btn-light" to="/rooms">View Rooms</Link></div>

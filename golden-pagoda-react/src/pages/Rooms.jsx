@@ -47,7 +47,7 @@ export default function Rooms() {
   return (
     <main id="main">
       <PageHero
-        img="/hotel/king-large/IMG_4832.jpg"
+        img="/hotel/king-large/IMG_4832.webp"
         alt="King Large room at Hotel Golden Pagoda"
         crumbs={[{ label: "Rooms" }]}
         eyebrow="Rooms & Suites"
@@ -64,7 +64,7 @@ export default function Rooms() {
         <div className="container">
           <div className="sec-head center"><span className="eyebrow">In every room</span><h2>Comforts as standard</h2></div>
           <div className="amenities reveal">
-            {STANDARD.map(([ic, h, p]) => <div className="amenity" key={h}><div className="ic"><Icon name={ic} /></div><h4>{h}</h4><p>{p}</p></div>)}
+            {STANDARD.map(([ic, h, p]) => <div className="amenity" key={h}><div className="ic"><Icon name={ic} /></div><h3>{h}</h3><p>{p}</p></div>)}
           </div>
         </div>
       </section>
@@ -72,7 +72,7 @@ export default function Rooms() {
       <section className="section tight">
         <div className="container">
           <div className="cta-band reveal">
-            <img loading="lazy" src="/hotel/queen/IMG_7029.jpg" alt="" />
+            <img loading="lazy" src="/hotel/queen/IMG_7029.webp" alt="" />
             <div className="row">
               <div><span className="eyebrow" style={{ color: "var(--gold-l)" }}>Group or long stay?</span><h2>Let us tailor your stay.</h2><p>Families, groups, corporate stays and honeymoon packages — talk to our reservations team.</p></div>
               <div className="actions"><Link className="btn btn-gold" to="/contact">Send an Enquiry</Link></div>

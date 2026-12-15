@@ -106,7 +106,7 @@ export default function Contact() {
   return (
     <main id="main">
       <PageHero
-        img="/hotel/facade/IMG_6885.jpg"
+        img="/hotel/facade/IMG_6885.webp"
         alt="Hotel Golden Pagoda on M.G. Marg, Gangtok"
         containerStyle={{ paddingBottom: 130 }}
         crumbs={[{ label: "Contact Us" }]}
@@ -117,10 +117,10 @@ export default function Contact() {
       <section>
         <div className="container">
           <div className="contact-cards">
-            <div className="c-card reveal d1"><div className="ic"><Icon name="pin" /></div><h4>Visit</h4><p>Hotel Golden Pagoda<br />M.G. Marg, Gangtok<br />Sikkim 737101</p></div>
-            <div className="c-card reveal d2"><div className="ic"><Icon name="phone" /></div><h4>Call</h4><p><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></p><p>Front desk</p></div>
-            <div className="c-card reveal d3"><div className="ic"><Icon name="mail" /></div><h4>Email</h4><a href={`mailto:${C.email}`}>{C.email}</a></div>
-            <div className="c-card reveal d4"><div className="ic"><Icon name="whatsapp" /></div><h4>WhatsApp</h4><a href={`https://wa.me/${C.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat with reservations</a></div>
+            <div className="c-card reveal d1"><div className="ic"><Icon name="pin" /></div><h2>Visit</h2><p>Hotel Golden Pagoda<br />M.G. Marg, Gangtok<br />Sikkim 737101</p></div>
+            <div className="c-card reveal d2"><div className="ic"><Icon name="phone" /></div><h2>Call</h2><p className="f-phones"><a href={`tel:${C.phoneHref}`}>{C.phone}</a><a href={`tel:${C.landlineHref}`}>{C.landline}</a></p><p>Front desk</p></div>
+            <div className="c-card reveal d3"><div className="ic"><Icon name="mail" /></div><h2>Email</h2><a href={`mailto:${C.email}`}>{C.email}</a></div>
+            <div className="c-card reveal d4"><div className="ic"><Icon name="whatsapp" /></div><h2>WhatsApp</h2><a href={`https://wa.me/${C.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat with reservations</a></div>
           </div>
         </div>
       </section>
@@ -136,7 +136,7 @@ export default function Contact() {
           <div className="reveal d2">
             <div className="map-embed"><iframe title="Google Map — Hotel Golden Pagoda, M.G. Marg, Gangtok" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={MAP_SRC} /></div>
             <div className="guide-card" style={{ marginTop: 24 }}>
-              <h4>Getting to us</h4>
+              <h3>Getting to us</h3>
               <ul>
                 <li>M.G. Marg is pedestrian-only; taxis drop guests at the nearest point a short walk away.</li>
                 <li>Call us on arrival and our staff will meet you to help with luggage.</li>
