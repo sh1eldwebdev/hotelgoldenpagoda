@@ -110,7 +110,7 @@ export default function Layout() {
             ))}
           </nav>
           <div className="header-cta">
-            <a className="header-phone" href={`tel:${C.phoneHref}`}><Icon name="phone" />{C.phone}</a>
+            <a className="header-phone" href={`tel:${C.phoneHref}`} aria-label={`Call ${C.phone}`} title={`Call ${C.phone}`}><Icon name="phone" /><span className="phone-num">{C.phone}</span></a>
             <BookLink className="btn btn-sm">Book Now</BookLink>
             <button className="burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(m => !m)}>
               <span /><span /><span />
