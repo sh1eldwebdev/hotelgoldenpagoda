@@ -4,7 +4,7 @@ import { diningSlides } from "../data/data";
 
 const SLIDE_INTERVAL_MS = 5000;
 
-/** Rooftop dining band with an automated two-image carousel showing full uncropped photos. */
+/** Rooftop dining band with an automated full-bleed background carousel of the hotel exterior and rooms. */
 export default function DiningFeature() {
   // `tick` forces the progress indicator animation and timer to restart on manual click
   const [{ i, tick }, setState] = useState({ i: 0, tick: 0 });
@@ -18,7 +18,12 @@ export default function DiningFeature() {
 
   return (
     <section className="feature-band" aria-label="Rooftop Restaurant and Bar">
-      <div className="container feature-split">
+      {diningSlides.map((s, n) => (
+        <div key={n} className={`feature-bg${n === i ? " active" : ""}`}>
+          <img loading={n === 0 ? "eager" : "lazy"} src={s.src} alt={s.alt} />
+        </div>
+      ))}
+      <div className="container feature-content">
         <div className="reveal">
           <span className="eyebrow">Rooftop Restaurant &amp; Bar</span>
           <h2>Dinner with a view of the <em style={{ color: "var(--gold-l)" }}>whole of Gangtok.</em></h2>
@@ -30,34 +35,23 @@ export default function DiningFeature() {
           </div>
           <Link className="btn btn-gold" to="/contact">Reserve a Table</Link>
         </div>
-
-        <div className="feature-carousel reveal d2">
-          <div className="feature-media">
-            {diningSlides.map((s, n) => (
-              <div key={n} className={`feature-slide${n === i ? " active" : ""}`}>
-                <img className="feature-slide-ambient" loading="lazy" src={s.src} alt="" aria-hidden="true" />
-                <img className="feature-slide-img" loading="lazy" src={s.src} alt={s.alt} />
-              </div>
-            ))}
-          </div>
-          {diningSlides.length > 1 && (
-            <div className="feature-dots" aria-label="Carousel slides">
-              {diningSlides.map((s, n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-label={`Slide ${n + 1}: ${s.alt}`}
-                  aria-pressed={n === i}
-                  className={n === i ? "active" : ""}
-                  onClick={() => go(n)}
-                >
-                  <i key={n === i ? `on-${tick}` : "off"} />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
+      {diningSlides.length > 1 && (
+        <div className="feature-dots" aria-label="Background slides">
+          {diningSlides.map((s, n) => (
+            <button
+              key={n}
+              type="button"
+              aria-label={`Slide ${n + 1}: ${s.alt}`}
+              aria-pressed={n === i}
+              className={n === i ? "active" : ""}
+              onClick={() => go(n)}
+            >
+              <i key={n === i ? `on-${tick}` : "off"} />
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

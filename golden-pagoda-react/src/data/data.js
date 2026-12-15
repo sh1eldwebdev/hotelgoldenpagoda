@@ -570,15 +570,23 @@ export const roads = {
   ]
 };
 
-/* ---- Home page dining feature background carousel (2 slides) ---- */
+/* ---- Home page dining feature background carousel (exterior + hotel rooms) ---- */
 export const diningSlides = [
-  {
-    src: photos.mgMarg,
-    alt: "M.G. Marg pedestrian promenade in Gangtok"
-  },
   {
     src: photos.hotelExterior,
     alt: "Exterior facade of Hotel Golden Pagoda on M.G. Marg, Gangtok"
+  },
+  {
+    src: "/hotel/king-large/IMG_4827.jpg",
+    alt: "King Large guest room at Hotel Golden Pagoda, M.G. Marg"
+  },
+  {
+    src: "/hotel/queen/IMG_7222.jpg",
+    alt: "Queen guest room overlooking Gangtok rooftops and hills"
+  },
+  {
+    src: "/hotel/king-large/IMG_4832.jpg",
+    alt: "King Large room seating corner at Hotel Golden Pagoda"
   }
 ];
 

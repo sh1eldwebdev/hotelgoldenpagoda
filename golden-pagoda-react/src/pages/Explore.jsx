@@ -290,7 +290,7 @@ export default function Explore() {
 
           <div className="sec-head split" style={{ marginTop: 72, marginBottom: 34 }}>
             <div><span className="eyebrow">District-Wise Full Directory</span><h3>All 6 districts at a <em className="accent">glance.</em></h3></div>
-            <p className="lead">Road distances calculated from Hotel Golden Pagoda on M.G. Marg, Gangtok.</p>
+            <p className="lead">Road distances (by taxi / car) calculated from Hotel Golden Pagoda on M.G. Marg, Gangtok.</p>
           </div>
           <div className="dist-dir">
             {districts.map((d, i) => {

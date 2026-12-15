@@ -23,8 +23,10 @@ const sectionOf = path => {
 
 const Brand = () => (
   <>
-    <Icon name="logo" />
-    <span><span className="brand-name">Golden Pagoda</span><span className="brand-sub">Hotel · M.G. Marg · Gangtok</span></span>
+    <span className="brand-mark">
+      <img src="/logo.png" width="1024" height="724" alt="" aria-hidden="true" />
+    </span>
+    <span><span className="brand-name">Hotel Golden Pagoda</span><span className="brand-sub">M.G. Marg · Gangtok</span></span>
   </>
 );
 
@@ -71,6 +73,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const section = sectionOf(pathname);
   const [menu, setMenu] = useState(false);
+  const drawerRef = useRef(null);
   const scrolled = useScrolled(40);
   const showTop = useScrolled(700);
   const showMobileBook = useScrolled(500);
@@ -81,6 +84,13 @@ export default function Layout() {
   useEffect(() => { setMenu(false); }, [pathname]);
   useEffect(() => {
     document.body.classList.toggle("menu-open", menu);
+    const drawer = drawerRef.current;
+    if (drawer) {
+      if (!menu && drawer.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      drawer.inert = !menu;
+    }
     return () => document.body.classList.remove("menu-open");
   }, [menu]);
 
@@ -102,14 +112,14 @@ export default function Layout() {
           <div className="header-cta">
             <a className="header-phone" href={`tel:${C.phoneHref}`}><Icon name="phone" />{C.phone}</a>
             <BookLink className="btn btn-sm">Book Now</BookLink>
-            <button className="burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(m => !m)}>
+            <button className="burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(m => !m)}>
               <span /><span /><span />
             </button>
           </div>
         </div>
       </header>
 
-      <div className="drawer" aria-hidden={!menu}>
+      <div className="drawer" ref={drawerRef}>
         {NAV.map((n, i) => (
           <Link key={n.k} className="d-link" style={{ transitionDelay: `${.15 + i * .06}s` }} to={n.to}>
             <small>0{i + 1}</small>{n.t}
@@ -171,7 +181,6 @@ function Footer() {
             <li><Icon name="pin" /><span>{C.address}</span></li>
             <li><Icon name="phone" /><span><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></span></li>
             <li><Icon name="mail" /><a href={`mailto:${C.email}`}>{C.email}</a></li>
-            <li><Icon name="clock" /><span>Check-in 12:00 noon · Check-out 11:00 am</span></li>
           </ul>
           <BookLink className="btn btn-gold btn-sm" style={{ marginTop: 14 }}>Check Availability</BookLink></div>
         </div>
@@ -179,7 +188,7 @@ function Footer() {
           <span>© {new Date().getFullYear()} Hotel Golden Pagoda, M.G. Marg, Gangtok. All rights reserved.</span>
           <nav><Link to="/contact#privacy">Privacy Policy</Link><Link to="/contact#terms">Terms &amp; Conditions</Link><a href="/sitemap.xml">Sitemap</a></nav>
         </div>
-        <div className="f-big" aria-hidden="true">Golden Pagoda</div>
+        <div className="f-big" aria-hidden="true">Hotel Golden Pagoda</div>
       </div>
     </footer>
   );

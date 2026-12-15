@@ -7,7 +7,7 @@ const SLIDES = [
   { src: "/hotel/facade/IMG_6882.jpg", alt: "Hotel Golden Pagoda on the M.G. Marg promenade, Gangtok", priority: true },
   { src: "/hotel/king-large/IMG_4827.jpg", alt: "King Large guest room at Hotel Golden Pagoda" },
   { src: "/hotel/queen/IMG_7222.jpg", alt: "Queen guest room overlooking Gangtok hills" },
-  { src: "/northSikkimPhoto/thangu-valley.webp", alt: "Snow-capped Himalayan valley in Sikkim" },
+  { src: "/northSikkimPhoto/Kala-Patthar.jpg", alt: "Snow-capped Himalayan peaks above the clouds in Sikkim" },
 ];
 
 export default function Hero() {
