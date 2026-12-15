@@ -290,39 +290,39 @@ export default function Explore() {
 
           <div className="sec-head split" style={{ marginTop: 72, marginBottom: 34 }}>
             <div><span className="eyebrow">District-Wise Full Directory</span><h3>All 6 districts at a <em className="accent">glance.</em></h3></div>
-            <p className="lead">Road distances (by taxi / car) calculated from Hotel Golden Pagoda on M.G. Marg, Gangtok.</p>
+            <p className="lead">Quick taxi distances, best season, and must-see stops from Hotel Golden Pagoda.</p>
           </div>
           <div className="dist-dir">
             {districts.map((d, i) => {
               const dPlaces = places.filter(p => p.d === d.slug);
+              const top = dPlaces.slice(0, 4);
+              const more = dPlaces.length - top.length;
               return (
                 <article className={`dist-card reveal d${(i % 2) + 1}`} key={d.slug}>
                   <div className="dist-top">
                     <div>
-                      <span className="dist-reg">{d.region} · HQ {d.hq}</span>
+                      <span className="dist-reg">{d.region}</span>
                       <h3>{d.name} District</h3>
                     </div>
                     <span className={`pill ${d.permitTone}`}>{d.permitBadge}</span>
                   </div>
+                  <p className="dist-best"><b>Best for:</b> {d.bestFor}</p>
                   <div className="dist-specs">
-                    <div><span>From Hotel</span><b>{d.distance}</b></div>
+                    <div><span>By Taxi</span><b>{d.distance}</b></div>
                     <div><span>Drive Time</span><b>{d.travelTime}</b></div>
-                    <div><span>Altitude</span><b>{d.altitude}</b></div>
+                    <div><span>Ideal Stay</span><b>{d.stayPlanShort}</b></div>
                     <div><span>Best Season</span><b>{d.bestSeasonShort}</b></div>
                   </div>
-                  <p className="dist-over">{d.overview}</p>
-                  <dl className="dist-dl">
-                    <dt>Stay Plan</dt><dd>{d.stayPlan}</dd>
-                    <dt>How to Reach</dt><dd>{d.howToReach}</dd>
-                    <dt>Permits</dt><dd>{d.permit}</dd>
-                    <dt>{dPlaces.length} Places</dt>
-                    <dd className="dist-tags">
-                      {dPlaces.map(p => <span key={p.name}>{p.name}</span>)}
-                    </dd>
-                  </dl>
+                  <div className="dist-spots">
+                    <span>Top highlights</span>
+                    <div className="dist-tags">
+                      {top.map(p => <span key={p.name}>{p.name}</span>)}
+                      {more > 0 && <span className="more">+{more} more</span>}
+                    </div>
+                  </div>
                   <div className="dist-foot">
                     <Link className="link-arrow" to={`/explore/${d.slug}`}>
-                      Open Full {d.name} Guide ({dPlaces.length} Places &amp; Itinerary) <ArrowFlat />
+                      Explore {d.name} ({dPlaces.length} places) <ArrowFlat />
                     </Link>
                   </div>
                 </article>
