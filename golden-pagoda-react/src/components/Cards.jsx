@@ -20,8 +20,8 @@ export function RoomCard({ r, i }) {
         <h3><Link to={url}>{r.name}</Link></h3>
         <p>{r.short}</p>
         <div className="foot">
-          <Link className="link-arrow" to={url}>View Room <Icon name="arrow" /></Link>
-          <BookLink className="btn btn-sm">Book</BookLink>
+          <Link className="link-arrow" to={url} aria-label={`View ${r.name}`}>View Room <Icon name="arrow" /></Link>
+          <BookLink className="btn btn-sm" aria-label={`Book ${r.name}`}>Book</BookLink>
         </div>
       </div>
     </article>
@@ -34,10 +34,14 @@ export const RoomCards = ({ skip }) => rooms.filter(r => r.slug !== skip).map((r
 export const DistrictCards = () => (
   <div className="dest-grid">
     {districts.map((d, i) => (
-      <Link key={d.slug} className={`dest ${i < 2 ? "wide" : ""} reveal d${(i % 3) + 1}`} to={`/explore/${d.slug}`}>
+      <Link key={d.slug} className={`dest reveal d${(i % 2) + 1}`} to={`/explore/${d.slug}`}>
         <img loading="lazy" src={P(d.photo, 1000)} alt={`${d.name} district, ${d.region}`} />
         <span className="arrow"><Icon name="arrow" /></span>
-        <div className="in"><small>{d.region}</small><h3>{d.name}</h3><p>{d.intro.split(". ")[0]}.</p></div>
+        <div className="in">
+          <small>{d.region} · {d.distance}</small>
+          <h3>{d.name}</h3>
+          <p>{d.bestFor} — {d.intro.split(". ")[0]}.</p>
+        </div>
       </Link>
     ))}
   </div>

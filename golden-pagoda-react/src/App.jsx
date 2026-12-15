@@ -1,14 +1,16 @@
+import { lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import { BookingProvider } from "./components/Booking";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Rooms from "./pages/Rooms";
-import RoomDetail from "./pages/RoomDetail";
-import Explore from "./pages/Explore";
-import District from "./pages/District";
-import Contact from "./pages/Contact";
-import LiveConditions from "./pages/LiveConditions";
+
+const About = lazy(() => import("./pages/About"));
+const Rooms = lazy(() => import("./pages/Rooms"));
+const RoomDetail = lazy(() => import("./pages/RoomDetail"));
+const Explore = lazy(() => import("./pages/Explore"));
+const District = lazy(() => import("./pages/District"));
+const Contact = lazy(() => import("./pages/Contact"));
+const LiveConditions = lazy(() => import("./pages/LiveConditions"));
 
 export default function App() {
   return (

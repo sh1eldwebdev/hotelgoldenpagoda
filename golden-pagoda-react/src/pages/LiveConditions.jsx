@@ -86,7 +86,7 @@ function WeatherCard({ l, d }) {
   const rainToday = dl.precipitation_sum[0], snowToday = dl.snowfall_sum[0];
   return (
     <article className={`wx ${l.feature ? "feature" : ""}`}>
-      <div className="top-row"><div><h4>{l.name}</h4><span className="sub">{l.sub}</span></div><span className="wico"><WxIcon k={icon} /></span></div>
+      <div className="top-row"><div><h3>{l.name}</h3><span className="sub">{l.sub}</span></div><span className="wico"><WxIcon k={icon} /></span></div>
       <div className="temp">{Math.round(c.temperature_2m)}°</div>
       <div className="cond">{label} · feels {Math.round(c.apparent_temperature)}°</div>
       <RiskChip mm={rainToday} snow={snowToday} />
@@ -95,14 +95,34 @@ function WeatherCard({ l, d }) {
         <div><span>Rain</span><b>{rainToday.toFixed(1)} mm</b></div>
         <div><span>Wind</span><b>{Math.round(c.wind_speed_10m)} km/h</b></div>
       </div>
-      {l.feature && (
-        <div className="forecast">
-          {dl.time.map((t, k) => (
-            <div key={t}><b>{k ? day(t) : "Today"}</b><WxIcon k={wmo(dl.weather_code[k])[1]} /><span>{Math.round(dl.temperature_2m_max[k])}° / {Math.round(dl.temperature_2m_min[k])}°</span></div>
-          ))}
-        </div>
-      )}
     </article>
+  );
+}
+
+function FiveDayOutlook({ dl }) {
+  return (
+    <div className="wx-outlook">
+      <div className="wx-outlook-head">
+        <div>
+          <span className="sub">5-Day Outlook</span>
+          <h3>Gangtok · M.G. Marg</h3>
+        </div>
+        <span>Daily highs &amp; lows</span>
+      </div>
+      <div className="wx-outlook-grid">
+        {dl.time.map((t, k) => {
+          const [cond, icon] = wmo(dl.weather_code[k]);
+          return (
+            <div key={t}>
+              <b>{k ? day(t) : "Today"}</b>
+              <WxIcon k={icon} />
+              <small>{cond}</small>
+              <span>{Math.round(dl.temperature_2m_max[k])}° / {Math.round(dl.temperature_2m_min[k])}°</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -159,7 +179,7 @@ export default function LiveConditions() {
   return (
     <main id="main">
       <PageHero
-        img="/northSikkimPhoto/Kala-Patthar.jpg"
+        img="/northSikkimPhoto/Kala-Patthar.webp"
         alt="Snow-capped Himalayan peaks above the clouds in Sikkim"
         style={{ minHeight: "clamp(400px,58vh,560px)" }}
         crumbs={[{ label: "Live Conditions" }]}
@@ -184,6 +204,7 @@ export default function LiveConditions() {
             <p className="lead" style={{ fontSize: ".95rem" }}>Current conditions and 5-day outlook for key towns and high-altitude passes.</p>
           </div>
           <div className="wx-grid">{state === "ok" && data.map((d, i) => <WeatherCard key={L[i].name} l={L[i]} d={d} />)}</div>
+          {state === "ok" && data?.[0]?.daily && <FiveDayOutlook dl={data[0].daily} />}
           <p style={{ fontSize: ".8rem", color: "var(--muted)", marginTop: 18 }}>Forecast data: Open-Meteo (national weather-model blend). For official warnings always refer to the <a href="https://mausam.imd.gov.in/gangtok/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--maroon)" }}>IMD Meteorological Centre, Gangtok</a>.</p>
         </div>
       </section>

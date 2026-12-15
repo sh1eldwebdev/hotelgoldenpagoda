@@ -9,18 +9,18 @@ import { BookLink } from "../components/Booking";
 import usePageMeta from "../hooks/usePageMeta";
 
 const SPOTS = [
-  { n: "Hotel Golden Pagoda", s: "Our home on M.G. Marg", km: "0", q: C.mapQuery },
-  { n: "M.G. Marg Promenade", s: "Shopping · cafés · evening walks", km: "0 min", q: "MG Marg, Gangtok" },
-  { n: "Lal Bazaar", s: "Local market & handicrafts", km: "5 min", q: "Lal Bazaar, Gangtok" },
-  { n: "Ropeway (Deorali)", s: "Aerial views of Gangtok", km: "1.5 km", q: "Gangtok Ropeway Deorali" },
-  { n: "Namgyal Institute of Tibetology", s: "Museum & library", km: "3 km", q: "Namgyal Institute of Tibetology" },
-  { n: "Enchey Monastery", s: "200-year-old monastery", km: "3 km", q: "Enchey Monastery Gangtok" },
-  { n: "Hanuman Tok", s: "Temple & viewpoint", km: "8 km", q: "Hanuman Tok Gangtok" },
-  { n: "Tashi View Point", s: "Kangchenjunga sunrise", km: "8 km", q: "Tashi View Point Gangtok" },
-  { n: "Rumtek Monastery", s: "Seat of the Karmapa", km: "24 km", q: "Rumtek Monastery" },
-  { n: "Pakyong Airport", s: "Nearest airport", km: "32 km", q: "Pakyong Airport" },
-  { n: "Bagdogra Airport", s: "Major airport", km: "124 km", q: "Bagdogra Airport" },
-  { n: "NJP Railway Station", s: "Nearest railhead", km: "120 km", q: "New Jalpaiguri Railway Station" },
+  { n: "Hotel Golden Pagoda", s: "Our home on M.G. Marg", km: "0", mode: "", q: C.mapQuery },
+  { n: "M.G. Marg Promenade", s: "Shopping · cafés · evening walks", km: "0 min", mode: "By walk", q: "MG Marg, Gangtok" },
+  { n: "Lal Bazaar", s: "Local market & handicrafts", km: "5 min", mode: "By walk", q: "Lal Bazaar, Gangtok" },
+  { n: "Ropeway (Deorali)", s: "Aerial views of Gangtok", km: "2 km", mode: "By taxi", q: "Gangtok Ropeway Deorali" },
+  { n: "Namgyal Institute of Tibetology", s: "Museum & library", km: "2.5 km", mode: "By taxi", q: "Namgyal Institute of Tibetology" },
+  { n: "Enchey Monastery", s: "200-year-old monastery", km: "3 km", mode: "By taxi", q: "Enchey Monastery Gangtok" },
+  { n: "Hanuman Tok", s: "Temple & viewpoint", km: "9 km", mode: "By taxi", q: "Hanuman Tok Gangtok" },
+  { n: "Tashi View Point", s: "Kangchenjunga sunrise", km: "8 km", mode: "By taxi", q: "Tashi View Point Gangtok" },
+  { n: "Rumtek Monastery", s: "Seat of the Karmapa", km: "24 km", mode: "By taxi", q: "Rumtek Monastery" },
+  { n: "Pakyong Airport", s: "Nearest airport", km: "30 km", mode: "By taxi", q: "Pakyong Airport" },
+  { n: "Bagdogra Airport", s: "Major airport", km: "124 km", mode: "By taxi", q: "Bagdogra Airport" },
+  { n: "NJP Railway Station", s: "Nearest railhead", km: "120 km", mode: "By taxi", q: "New Jalpaiguri Railway Station" },
 ];
 
 const mapSrc = k => k === 0
@@ -34,12 +34,14 @@ function LocationMap() {
     <div className="map-wrap reveal">
       <div className="map-side">
         <h3>Hotel Golden Pagoda</h3>
-        <p className="hint">M.G. Marg, Gangtok, Sikkim 737101</p>
+        <p className="hint">M.G. Marg, Gangtok 737101 · Walk &amp; taxi distances</p>
         <div className="map-list">
           {SPOTS.map((s, k) => (
             <button key={s.n} className={`place-btn ${k === active ? "active" : ""}`} onClick={() => setActive(k)}>
               <span><b>{s.n}</b><small>{s.s}</small></span>
-              <span className="km">{s.km === "0" ? "★" : s.km}</span>
+              <span className="km">
+                {s.km === "0" ? "★" : <>{s.km}<small className="km-mode">{s.mode}</small></>}
+              </span>
             </button>
           ))}
         </div>
@@ -73,7 +75,7 @@ export default function About() {
   return (
     <main id="main">
       <PageHero
-        img="/hotel/facade/IMG_6854.jpg"
+        img="/hotel/facade/IMG_6854.webp"
         alt="Hotel Golden Pagoda building on M.G. Marg, Gangtok"
         crumbs={[{ label: "About Us" }]}
         eyebrow="About Hotel Golden Pagoda"
@@ -91,12 +93,12 @@ export default function About() {
             <div className="stats">
               <div className="stat"><b>0 m</b><span>from M.G. Marg</span></div>
               <div className="stat"><Count end={124} suffix=" km" /><span>from Bagdogra</span></div>
-              <div className="stat"><Count end={32} suffix=" km" /><span>from Pakyong Airport</span></div>
+              <div className="stat"><Count end={30} suffix=" km" /><span>from Pakyong Airport</span></div>
             </div>
           </div>
           <div className="collage reveal d2">
-            <div className="media main"><img loading="lazy" src="/hotel/facade/IMG_6863.jpg" alt="Hotel Golden Pagoda facade on M.G. Marg, Gangtok" /></div>
-            <div className="media sub"><img loading="lazy" src="/hotel/king/IMG_7078.jpg" alt="Sunlit seating corner and tea station in a King room" /></div>
+            <div className="media main"><img loading="lazy" src="/hotel/facade/IMG_6863.webp" alt="Hotel Golden Pagoda facade on M.G. Marg, Gangtok" /></div>
+            <div className="media sub"><img loading="lazy" src="/hotel/king/IMG_7078.webp" alt="Sunlit seating corner and tea station in a King room" /></div>
             <BadgeCircle text="FAMILY RUN · SIKKIMESE HOSPITALITY ·" />
           </div>
         </div>
@@ -108,7 +110,7 @@ export default function About() {
             <p className="lead">M.G. Marg is more than a street — it's Gangtok's living room. Staying here means you never need a taxi for an evening out.</p></div>
           <div className="grid g4">
             {VALUES.map(([ic, h, p], i) => (
-              <div className={`value reveal d${i + 1}`} key={h}><div className="ic"><Icon name={ic} /></div><h4>{h}</h4><p>{p}</p></div>
+              <div className={`value reveal d${i + 1}`} key={h}><div className="ic"><Icon name={ic} /></div><h3>{h}</h3><p>{p}</p></div>
             ))}
           </div>
         </div>
@@ -118,7 +120,7 @@ export default function About() {
         <div className="container">
           <div className="sec-head split">
             <div><span className="eyebrow">Interactive Location Map</span><h2>Everything is <em className="accent">close by.</em></h2></div>
-            <p className="lead">Tap a landmark to see the route from our hotel. Distances are approximate.</p>
+            <p className="lead">Tap a landmark to see the route from our hotel. Time estimates are on foot (by walk), and km distances are by taxi / road.</p>
           </div>
           <LocationMap />
         </div>
@@ -129,7 +131,7 @@ export default function About() {
           <div className="sec-head center"><span className="eyebrow">Our Promise</span><h2>Hospitality, the Sikkimese way</h2></div>
           <div className="timeline">
             {PROMISE.map(([h, p], i) => (
-              <div className={`tl reveal d${i + 1}`} key={h}><b>{h}</b><p style={{ opacity: .8 }}>{p}</p></div>
+              <div className={`tl reveal d${i + 1}`} key={h}><b>{h}</b><p>{p}</p></div>
             ))}
           </div>
         </div>
@@ -138,7 +140,7 @@ export default function About() {
       <section className="section tight">
         <div className="container">
           <div className="cta-band reveal">
-            <img loading="lazy" src="/hotel/facade/IMG_6885.jpg" alt="" />
+            <img loading="lazy" src="/hotel/facade/IMG_6885.webp" alt="" />
             <div className="row">
               <div><span className="eyebrow" style={{ color: "var(--gold-l)" }}>Your stay awaits</span><h2>Stay at the centre of it all.</h2><p>Book direct for our best available rates and a little extra Sikkimese warmth.</p></div>
               <div className="actions"><BookLink className="btn btn-gold">Book Now</BookLink><Link className="btn btn-light" to="/rooms">View Rooms</Link></div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { config as C, rooms, districts } from "../data/data";
 import Icon from "./Icon";
@@ -23,8 +23,10 @@ const sectionOf = path => {
 
 const Brand = () => (
   <>
-    <Icon name="logo" />
-    <span><span className="brand-name">Golden Pagoda</span><span className="brand-sub">Hotel · M.G. Marg · Gangtok</span></span>
+    <span className="brand-mark">
+      <img src="/logo.webp" width="256" height="181" alt="" aria-hidden="true" />
+    </span>
+    <span><span className="brand-name">Hotel Golden Pagoda</span><span className="brand-sub">M.G. Marg · Gangtok</span></span>
   </>
 );
 
@@ -71,6 +73,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const section = sectionOf(pathname);
   const [menu, setMenu] = useState(false);
+  const drawerRef = useRef(null);
   const scrolled = useScrolled(40);
   const showTop = useScrolled(700);
   const showMobileBook = useScrolled(500);
@@ -81,6 +84,13 @@ export default function Layout() {
   useEffect(() => { setMenu(false); }, [pathname]);
   useEffect(() => {
     document.body.classList.toggle("menu-open", menu);
+    const drawer = drawerRef.current;
+    if (drawer) {
+      if (!menu && drawer.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      drawer.inert = !menu;
+    }
     return () => document.body.classList.remove("menu-open");
   }, [menu]);
 
@@ -100,16 +110,16 @@ export default function Layout() {
             ))}
           </nav>
           <div className="header-cta">
-            <a className="header-phone" href={`tel:${C.phoneHref}`}><Icon name="phone" />{C.phone}</a>
+            <a className="header-phone" href={`tel:${C.phoneHref}`} aria-label={`Call ${C.phone}`} title={`Call ${C.phone}`}><Icon name="phone" /><span className="phone-num">{C.phone}</span></a>
             <BookLink className="btn btn-sm">Book Now</BookLink>
-            <button className="burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(m => !m)}>
+            <button className="burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(m => !m)}>
               <span /><span /><span />
             </button>
           </div>
         </div>
       </header>
 
-      <div className="drawer" aria-hidden={!menu}>
+      <div className="drawer" ref={drawerRef}>
         {NAV.map((n, i) => (
           <Link key={n.k} className="d-link" style={{ transitionDelay: `${.15 + i * .06}s` }} to={n.to}>
             <small>0{i + 1}</small>{n.t}
@@ -124,7 +134,9 @@ export default function Layout() {
         <BookLink className="btn btn-gold" style={{ marginTop: 30, alignSelf: "flex-start" }}>Book Your Stay <Icon name="arrow" /></BookLink>
       </div>
 
-      <Outlet />
+      <Suspense fallback={<main id="main" style={{ minHeight: "70vh" }} />}>
+        <Outlet />
+      </Suspense>
 
       <Footer />
 
@@ -147,7 +159,7 @@ function Footer() {
       <div className="container">
         <div className="f-top">
           <div>
-            <Link className="brand" to="/"><Brand /></Link>
+            <Link className="brand" to="/" aria-label="Hotel Golden Pagoda — Home"><Brand /></Link>
             <p style={{ maxWidth: 340 }}>A warm Sikkimese welcome in the heart of Gangtok — steps from M.G. Marg's cafés, monasteries and mountain views.</p>
             <div className="socials">
               <a href={C.socials.instagram} aria-label="Instagram"><Icon name="insta" /></a>
@@ -156,22 +168,21 @@ function Footer() {
               <a href={C.socials.google} aria-label="Google reviews"><Icon name="g" /></a>
             </div>
           </div>
-          <div><h4>The Hotel</h4><ul>
+          <div><h3>The Hotel</h3><ul>
             <li><Link to="/about">Our Story</Link></li>
             <li><Link to="/rooms">Rooms &amp; Suites</Link></li>
             {rooms.map(r => <li key={r.slug}><Link to={`/rooms/${r.slug}`}>{r.name}</Link></li>)}
             <li><Link to="/#amenities">Amenities</Link></li>
           </ul></div>
-          <div><h4>Explore</h4><ul>
+          <div><h3>Explore</h3><ul>
             <li><Link to="/explore">Explore Sikkim</Link></li>
             {districts.map(d => <li key={d.slug}><Link to={`/explore/${d.slug}`}>{d.name}</Link></li>)}
             <li><Link to="/live-conditions">Live Weather &amp; Roads</Link></li>
           </ul></div>
-          <div><h4>Get in Touch</h4><ul className="f-contact">
+          <div><h3>Get in Touch</h3><ul className="f-contact">
             <li><Icon name="pin" /><span>{C.address}</span></li>
-            <li><Icon name="phone" /><span><a href={`tel:${C.phoneHref}`}>{C.phone}</a><br /><a href={`tel:${C.landlineHref}`}>{C.landline}</a></span></li>
+            <li><Icon name="phone" /><span className="f-phones"><a href={`tel:${C.phoneHref}`}>{C.phone}</a><a href={`tel:${C.landlineHref}`}>{C.landline}</a></span></li>
             <li><Icon name="mail" /><a href={`mailto:${C.email}`}>{C.email}</a></li>
-            <li><Icon name="clock" /><span>Front desk open 24 × 7</span></li>
           </ul>
           <BookLink className="btn btn-gold btn-sm" style={{ marginTop: 14 }}>Check Availability</BookLink></div>
         </div>
@@ -179,7 +190,7 @@ function Footer() {
           <span>© {new Date().getFullYear()} Hotel Golden Pagoda, M.G. Marg, Gangtok. All rights reserved.</span>
           <nav><Link to="/contact#privacy">Privacy Policy</Link><Link to="/contact#terms">Terms &amp; Conditions</Link><a href="/sitemap.xml">Sitemap</a></nav>
         </div>
-        <div className="f-big" aria-hidden="true">Golden Pagoda</div>
+        <div className="f-big" aria-hidden="true">Hotel Golden Pagoda</div>
       </div>
     </footer>
   );
